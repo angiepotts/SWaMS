@@ -1,0 +1,133 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<div class="app" data-role="customer">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <div class="brand-name">TakaGo</div>
+        <div class="brand-tag">on-demand waste collection</div>
+      </div>
+    </div>
+    <div class="role-switch">
+
+    <button class="role-btn active"
+            onclick="window.location.href='index.html'">
+        Customer
+    </button>
+
+    <button class="role-btn"
+            onclick="window.location.href='collector.html'">
+        Collector
+    </button>
+
+    <button class="role-btn"
+            onclick="window.location.href='admin.html'">
+        Admin
+    </button>
+
+</div>
+    <div class="clock"><span class="live-dot"></span><span id="clockText">Dar es Salaam · live</span></div>
+  </div>
+
+  <!-- ============ CUSTOMER VIEW ============ -->
+  <div class="view active" id="view-customer">
+    <div class="grid grid-2">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">
+            <div><span class="eyebrow">Live tracking</span>Your pickup</div>
+            <span class="pill" id="custStatusPill" style="background:var(--surface-2);color:var(--text-faint);"><span class="pill-dot" style="background:var(--text-faint);"></span>No active request</span>
+          </div>
+          <div class="map-wrap">
+            <svg class="map-svg" viewBox="0 0 520 220" id="custMap">
+              <!-- generated road grid + route via JS -->
+            </svg>
+            <div class="eta-badge" id="etaBadge" style="display:none;">
+              <div class="num" id="etaNum">--</div>
+              <div class="lbl">min ETA</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="timeline" id="custTimeline"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div><span class="eyebrow">New request</span>Request a pickup</div></div>
+          <div class="field">
+            <label>Waste category</label>
+            <div class="cat-grid" id="catGrid"></div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="field">
+              <label>Bags (est.)</label>
+              <div class="stepper">
+                <button id="bagsMinus">−</button>
+                <span class="val" id="bagsVal">2</span>
+                <button id="bagsPlus">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Timing</label>
+              <div class="seg" id="timingSeg">
+                <button class="active" data-timing="now">Now</button>
+                <button data-timing="later">Scheduled</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Pickup location</label>
+            <div class="seg" id="locSeg">
+              <button class="active" data-loc="Home · Mikocheni">Home · Mikocheni</button>
+              <button data-loc="Office · Masaki">Office · Masaki</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Pay with</label>
+            <div class="seg" id="paySeg">
+              <button class="active" data-pay="voucher">Wallet voucher</button>
+              <button data-pay="mpesa">M-Pesa</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="requestBtn">Request pickup</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title"><div><span class="eyebrow">Digital waste wallet</span>Your wallet</div></div>
+          <div class="wallet-stats">
+            <div class="wallet-stat"><div class="n" id="walletVouchers">2</div><div class="l">pickups left</div></div>
+            <div class="wallet-stat"><div class="n" id="walletEco">140</div><div class="l">eco points</div></div>
+            <div class="wallet-stat"><div class="n" id="walletBalance">0</div><div class="l">Tsh owed</div></div>
+          </div>
+          <div class="field" style="margin-bottom:8px;"><label>Buy a voucher package</label></div>
+          <div id="voucherList"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title"><div><span class="eyebrow">Community</span>Report illegal dumping</div></div>
+          <p class="muted" style="font-size:12.5px;margin:0 0 12px;">Snap a photo and we'll capture the GPS location and dispatch it to the municipal team.</p>
+          <button class="btn btn-ghost btn-block" id="reportDumpBtn">📍 Capture location &amp; report</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div><span class="eyebrow">History</span>Recent pickups</div></div>
+          <div class="scroll-y" id="custHistory"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+<script src="customer.js"></script></body>
+</html>

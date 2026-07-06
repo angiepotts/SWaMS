@@ -1,0 +1,85 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<div class="app" data-role="admin">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <div class="brand-name">TakaGo</div>
+        <div class="brand-tag">on-demand waste collection</div>
+      </div>
+    </div>
+    <div class="role-switch">
+
+    <button class="role-btn"
+            onclick="window.location.href='index.html'">
+        Customer
+    </button>
+
+    <button class="role-btn"
+            onclick="window.location.href='collector.html'">
+        Collector
+    </button>
+
+    <button class="role-btn active"
+            onclick="window.location.href='admin.html'">
+        Admin
+    </button>
+
+</div>
+    <div class="clock"><span class="live-dot"></span><span id="clockText">Dar es Salaam · live</span></div>
+  </div>
+<!-- ============ ADMIN VIEW ============ -->
+  <div class="view active" id="view-admin">
+    <div class="grid grid-4" style="margin-bottom:16px;">
+      <div class="kpi" style="--kc:#F4B93E;"><div class="l">Registered users</div><div class="n" id="admUsers">8,412</div><div class="d">+62 today</div></div>
+      <div class="kpi" style="--kc:#4EA8DE;"><div class="l">Verified collectors</div><div class="n" id="admCollectors">231</div><div class="d">+3 today</div></div>
+      <div class="kpi" style="--kc:#6FBF73;"><div class="l">Active requests</div><div class="n" id="admActive">17</div><div class="d">live now</div></div>
+      <div class="kpi" style="--kc:#B18AE0;"><div class="l">Revenue (MTD)</div><div class="n">Tsh 9.4M</div><div class="d">+11% vs last mo.</div></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-title"><div><span class="eyebrow">City overview</span>Live collector map</div></div>
+        <div class="map-wrap">
+          <svg class="map-svg" viewBox="0 0 520 220" id="admMap"></svg>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div><span class="eyebrow">Sales</span>Voucher revenue, last 7 days</div></div>
+        <div class="bar-chart" id="voucherChart"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-title"><div><span class="eyebrow">Pending approval</span>Collector verification queue</div></div>
+        <div id="pendingCollectors"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div><span class="eyebrow">This week</span>Waste type breakdown</div></div>
+        <div class="waste-legend" id="wasteLegend"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title"><div><span class="eyebrow">Live</span>Collection requests</div></div>
+        <table>
+          <thead><tr><th>Customer</th><th>Category</th><th>Status</th><th>Collector</th></tr></thead>
+          <tbody id="admRequestsTable"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title"><div><span class="eyebrow">Municipal</span>Illegal dumping reports</div></div>
+        <div id="dumpReports"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <script src="admin.js"></script></body>
+</html>

@@ -1,0 +1,85 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<div class="app" data-role="collector">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <div class="brand-name">TakaGo</div>
+        <div class="brand-tag">on-demand waste collection</div>
+      </div>
+    </div>
+    <div class="role-switch">
+
+    <button class="role-btn"
+            onclick="window.location.href='index.html'">
+        Customer
+    </button>
+
+    <button class="role-btn active"
+            onclick="window.location.href='collector.html'">
+        Collector
+    </button>
+
+    <button class="role-btn"
+            onclick="window.location.href='admin.html'">
+        Admin
+    </button>
+
+</div>
+    <div class="clock"><span class="live-dot"></span><span id="clockText">Dar es Salaam · live</span></div>
+  </div>
+
+
+
+  <div class="view active" id="view-collector">
+    <div class="grid grid-2">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">
+            <div><span class="eyebrow">Fikiri M. · Toyota Dyna · TZ 481-ABC</span>Collector status</div>
+            <div class="seg" style="width:150px;" id="onlineSeg">
+              <button class="active" data-online="1">Online</button>
+              <button data-online="0">Offline</button>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <svg class="map-svg" viewBox="0 0 520 220" id="collMap"></svg>
+            <div class="eta-badge" id="collEtaBadge" style="display:none;">
+              <div class="num" id="collEtaNum">--</div>
+              <div class="lbl">min to arrival</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="jobCard">
+          <div class="card-title"><div><span class="eyebrow">Active job</span>Current pickup</div></div>
+          <div id="jobBody"><div class="empty"><div class="big">🧭</div>Waiting for a request…</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title"><div><span class="eyebrow">Today</span>Earnings</div></div>
+          <div class="wallet-stats">
+            <div class="wallet-stat"><div class="n" id="collEarnings">24,000</div><div class="l">Tsh earned</div></div>
+            <div class="wallet-stat"><div class="n" id="collJobs">4</div><div class="l">jobs done</div></div>
+            <div class="wallet-stat"><div class="n">4.8</div><div class="l">rating ★</div></div>
+          </div>
+          <button class="btn btn-ghost btn-block btn-sm" id="withdrawBtn">Withdraw to M-Pesa</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div><span class="eyebrow">Latest</span>Customer feedback</div></div>
+          <div id="collFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <script src="collector.js"></script></body>
+</html>
